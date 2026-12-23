@@ -1,0 +1,2197 @@
+<!-- Hot & Cold Globe™ | © 2026 Usman. All Rights Reserved. -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="author" content="Usman" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Hot &amp; Cold Globe™ — by Usman</title>
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-2: #273549;
+      --surface-lip: #0B1220;
+      --border: rgba(255, 255, 255, 0.08);
+      --top-edge: rgba(255, 255, 255, 0.14);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --map-bg: #131E33;
+      --map-land: #283A56;
+      --map-stroke: #334A6D;
+      --map-grid: rgba(148, 163, 184, 0.09);
+      --slot-bg: rgba(30, 41, 59, 0.55);
+      --slot-border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+
+      --ice: #38BDF8;
+      --teal: #2DD4BF;
+      --amber: #F59E0B;
+      --orange: #F97316;
+      --red: #EF4444;
+      --green: #10B981;
+
+      --btn-primary: #38BDF8;
+      --btn-primary-lip: #0284C7;
+      --btn-primary-text: #082F49;
+
+      --btn-secondary: #10B981;
+      --btn-secondary-lip: #047857;
+      --btn-secondary-text: #022C22;
+
+      --btn-neutral: #334155;
+      --btn-neutral-lip: #1E293B;
+      --btn-neutral-text: #F8FAFC;
+    }
+
+    [data-theme="light"] {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --surface-lip: #CBD5E1;
+      --border: rgba(15, 23, 42, 0.09);
+      --top-edge: rgba(255, 255, 255, 0.9);
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-dim: #94A3B8;
+      --map-bg: #E2E8F0;
+      --map-land: #CBD5E1;
+      --map-stroke: #94A3B8;
+      --map-grid: rgba(15, 23, 42, 0.07);
+      --slot-bg: rgba(255, 255, 255, 0.65);
+      --slot-border: rgba(100, 116, 139, 0.25);
+      --shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+
+      --btn-neutral: #E2E8F0;
+      --btn-neutral-lip: #94A3B8;
+      --btn-neutral-text: #0F172A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)) 12px;
+      overflow: hidden;
+    }
+
+    @supports (height: 100dvh) {
+      .app-shell {
+        height: 100dvh;
+      }
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      gap: 8px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* Tactile 3D Cards & Buttons */
+    .card-3d {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--top-edge);
+      border-bottom: 4px solid var(--surface-lip);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-3d {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 4px solid var(--btn-neutral-lip);
+      background: var(--btn-neutral);
+      color: var(--btn-neutral-text);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: transform 70ms ease, border-bottom-width 70ms ease, filter 120ms ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      outline: none;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+      border-bottom-color: var(--btn-primary-lip);
+      color: #082F49;
+    }
+
+    .btn-daily {
+      background: linear-gradient(180deg, #F97316 0%, #EA580C 100%);
+      border-bottom-color: #9A3412;
+      color: #FFF7ED;
+    }
+
+    .btn-endless {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      border-bottom-color: #065F46;
+      color: #ECFDF5;
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== HOME SCREEN ==================== */
+    .home-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .home-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 4px 0;
+    }
+
+    .brand-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .globe-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #1E293B, #0F172A);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-bottom: 4px solid #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(249, 115, 22, 0.2), 0 0 24px rgba(56, 189, 248, 0.18);
+    }
+
+    [data-theme="light"] .globe-badge {
+      background: linear-gradient(145deg, #FFFFFF, #E2E8F0);
+      border-bottom-color: #94A3B8;
+    }
+
+    .title-3d {
+      font-size: clamp(26px, 7.5vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] .title-3d {
+      text-shadow: 0 2px 0 rgba(15, 23, 42, 0.12);
+    }
+
+    .title-hot {
+      color: var(--orange);
+    }
+
+    .title-amp {
+      color: var(--text-muted);
+      font-size: 0.85em;
+    }
+
+    .title-cold {
+      color: var(--ice);
+    }
+
+    .title-globe {
+      display: block;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .title-tm {
+      font-size: 0.42em;
+      vertical-align: super;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .heat-strip-preview {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .heat-dot {
+      width: 24px;
+      height: 6px;
+      border-radius: 99px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 10px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+    }
+
+    .stat-item + .stat-item::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .mode-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-mode {
+      width: 100%;
+      height: 58px;
+      padding: 0 16px;
+      justify-content: space-between;
+      font-size: 17px;
+      border-radius: 15px;
+    }
+
+    .mode-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.22);
+      letter-spacing: 0.05em;
+    }
+
+    .signature-footer {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      opacity: 0.65;
+      padding: 4px 0 2px;
+    }
+
+    /* ==================== PLAY SCREEN ==================== */
+    .play-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-badge {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .try-badge {
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--surface-lip);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--ice);
+    }
+
+    .try-badge.win {
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .try-badge.danger {
+      color: var(--red);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    /* Radar Map Strip */
+    .radar-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(104px, 19vh, 146px);
+      flex-shrink: 0;
+      background: var(--map-bg);
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--top-edge);
+      border-bottom: 4px solid var(--surface-lip);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .radar-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .radar-tag {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color: var(--text-dim);
+      background: rgba(15, 23, 42, 0.55);
+      padding: 2px 6px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    [data-theme="light"] .radar-tag {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text-muted);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .radar-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.8s ease-out infinite;
+    }
+
+    /* 6-Row Guess Grid */
+    .guess-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .guess-slot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 11px;
+      border-radius: 12px;
+      background: var(--slot-bg);
+      border: 1.5px dashed var(--slot-border);
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .slot-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-dim);
+      opacity: 0.55;
+    }
+
+    .guess-slot.filled {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--top-edge);
+      border-bottom: 4px solid var(--surface-lip);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      animation: popIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .guess-slot.exact {
+      border-color: rgba(16, 185, 129, 0.5);
+      border-bottom-color: #047857;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .guess-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      padding-right: 6px;
+    }
+
+    .guess-flag {
+      font-size: 20px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .guess-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .guess-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .guess-dist {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 66px;
+      text-align: right;
+    }
+
+    .guess-dir {
+      font-size: 16px;
+      line-height: 1;
+      width: 22px;
+      text-align: center;
+    }
+
+    .guess-pct {
+      font-size: 13px;
+      font-weight: 900;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .heat-bar-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .heat-bar-fill {
+      height: 100%;
+      border-radius: 0 3px 3px 0;
+      transition: width 320ms ease;
+    }
+
+    /* Bottom Thumb Zone */
+    .thumb-zone {
+      position: relative;
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .country-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 12px;
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--top-edge);
+      border-bottom: 4px solid var(--surface-lip);
+      outline: none;
+      transition: border-color 120ms ease;
+    }
+
+    .country-input:focus {
+      border-color: var(--ice);
+    }
+
+    .country-input::placeholder {
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .country-input:disabled {
+      opacity: 0.5;
+    }
+
+    .btn-guess {
+      height: 48px;
+      padding: 0 18px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 220ms ease;
+    }
+
+    /* Autocomplete Dropdown (Above Input) */
+    .ac-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% + 6px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--top-edge);
+      border-bottom: 4px solid var(--surface-lip);
+      border-radius: 13px;
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.35);
+      max-height: 204px;
+      overflow-y: auto;
+      z-index: 30;
+      display: none;
+    }
+
+    .ac-dropdown.open {
+      display: block;
+    }
+
+    .ac-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .ac-item:last-child {
+      border-bottom: none;
+    }
+
+    .ac-item:hover, .ac-item.highlighted {
+      background: var(--surface-2);
+    }
+
+    .ac-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ac-item-region {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 150ms ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      animation: modalUp 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalUp {
+      from { transform: translateY(14px) scale(0.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .btn-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    /* Result Modal Content */
+    .result-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 6px 0;
+    }
+
+    .result-status {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    .result-status.win {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--green);
+    }
+
+    .result-status.loss {
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--red);
+    }
+
+    .result-flag {
+      font-size: 56px;
+      line-height: 1.05;
+    }
+
+    .result-country {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .result-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .meta-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .meta-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .result-grid-preview {
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 3px;
+      padding: 6px 0;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .result-actions .btn-3d {
+      height: 46px;
+      font-size: 14px;
+    }
+
+    /* Settings Modal Content */
+    .setting-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .setting-label {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Tactile Toggle Switch */
+    .toggle-btn {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 99px;
+      background: var(--btn-neutral);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 150ms ease;
+      padding: 0;
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--green);
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+      transition: transform 150ms ease;
+    }
+
+    .toggle-btn[aria-pressed="true"] .toggle-knob {
+      transform: translateX(24px);
+    }
+
+    .unit-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .unit-opt {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .unit-opt.active {
+      background: var(--ice);
+      color: #082F49;
+    }
+
+    .settings-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate(-50%, -20px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--ice);
+      border-bottom: 3px solid var(--btn-primary-lip);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+      z-index: 80;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== 1. HOME SCREEN ==================== -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <div class="home-top">
+        <button id="btn-home-settings" class="btn-3d btn-icon" aria-label="Settings" title="Settings">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="home-center">
+        <div class="brand-hero">
+          <div class="globe-badge" aria-hidden="true">
+            <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="gHeat" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="50%" stop-color="#F59E0B" />
+                  <stop offset="100%" stop-color="#EF4444" />
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="24" stroke="url(#gHeat)" stroke-width="3.5" fill="rgba(56,189,248,0.08)" />
+              <ellipse cx="32" cy="32" rx="11" ry="24" stroke="url(#gHeat)" stroke-width="2.2" opacity="0.85" />
+              <line x1="8" y1="32" x2="56" y2="32" stroke="url(#gHeat)" stroke-width="2.2" opacity="0.85" />
+              <path d="M12 20h40M12 44h40" stroke="url(#gHeat)" stroke-width="1.8" opacity="0.55" />
+              <circle cx="41" cy="24" r="4.5" fill="#10B981" stroke="#0F172A" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <h1 class="title-3d">
+            <span class="title-hot">HOT</span> <span class="title-amp">&amp;</span> <span class="title-cold">COLD</span>
+            <span class="title-globe">GLOBE<span class="title-tm">™</span></span>
+          </h1>
+
+          <div class="heat-strip-preview" aria-hidden="true">
+            <span class="heat-dot" style="background: var(--ice);"></span>
+            <span class="heat-dot" style="background: var(--teal);"></span>
+            <span class="heat-dot" style="background: var(--amber);"></span>
+            <span class="heat-dot" style="background: var(--orange);"></span>
+            <span class="heat-dot" style="background: var(--red);"></span>
+            <span class="heat-dot" style="background: var(--green);"></span>
+          </div>
+        </div>
+
+        <div class="card-3d stats-bar" aria-label="Stats">
+          <div class="stat-item">
+            <span id="stat-streak" class="stat-val">0</span>
+            <span class="stat-lbl">STREAK</span>
+          </div>
+          <div class="stat-item">
+            <span id="stat-wins" class="stat-val">0</span>
+            <span class="stat-lbl">WINS</span>
+          </div>
+          <div class="stat-item">
+            <span id="stat-avg" class="stat-val">–</span>
+            <span class="stat-lbl">AVG TRIES</span>
+          </div>
+        </div>
+
+        <div class="mode-stack">
+          <button id="btn-play-daily" class="btn-3d btn-daily btn-mode">
+            <span class="mode-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>DAILY</span>
+            </span>
+            <span id="daily-status-pill" class="mode-pill">PLAY</span>
+          </button>
+
+          <button id="btn-play-endless" class="btn-3d btn-endless btn-mode">
+            <span class="mode-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"></path>
+              </svg>
+              <span>ENDLESS</span>
+            </span>
+            <span class="mode-pill">6 TRIES</span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="signature-footer">© 2026 Usman™</footer>
+    </section>
+
+    <!-- ==================== 2. PLAY SCREEN ==================== -->
+    <section id="screen-play" class="screen" aria-label="Game Board">
+      <header class="play-topbar">
+        <button id="btn-back" class="btn-3d btn-icon" aria-label="Back" title="Back">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="topbar-center">
+          <span id="play-mode-label" class="mode-badge">DAILY</span>
+          <span id="try-badge" class="try-badge">TRY 1/6</span>
+        </div>
+
+        <button id="btn-play-settings" class="btn-3d btn-icon" aria-label="Settings" title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Inline Offline SVG World Map Radar -->
+      <div class="radar-wrap" aria-label="World Radar">
+        <span class="radar-tag">RADAR</span>
+        <svg id="radar-svg" class="radar-svg" viewBox="0 12 360 138" preserveAspectRatio="xMidYMid meet">
+          <!-- Graticule -->
+          <g stroke="var(--map-grid)" stroke-width="0.6">
+            <line x1="0" y1="45" x2="360" y2="45" />
+            <line x1="0" y1="90" x2="360" y2="90" stroke-dasharray="3 3" />
+            <line x1="0" y1="120" x2="360" y2="120" />
+            <line x1="60" y1="12" x2="60" y2="150" />
+            <line x1="120" y1="12" x2="120" y2="150" />
+            <line x1="180" y1="12" x2="180" y2="150" stroke-dasharray="3 3" />
+            <line x1="240" y1="12" x2="240" y2="150" />
+            <line x1="300" y1="12" x2="300" y2="150" />
+          </g>
+
+          <!-- Stylized Vector Continents (Equirectangular x=lon+180, y=90-lat) -->
+          <g fill="var(--map-land)" stroke="var(--map-stroke)" stroke-width="0.7" stroke-linejoin="round">
+            <!-- North America -->
+            <path d="M14,24 L42,20 L68,21 L95,25 L112,33 L124,41 L115,48 L104,54 L99,61 L88,63 L84,70 L94,76 L99,81 L93,82 L83,75 L73,70 L66,61 L55,48 L43,39 L28,34 L16,31 Z" />
+            <!-- Greenland -->
+            <path d="M126,14 L152,13 L161,20 L152,29 L137,30 L129,23 Z" />
+            <!-- Caribbean (Cuba/Hispaniola) -->
+            <path d="M96,68 L106,69 L106,71 L96,70 Z" />
+            <!-- South America -->
+            <path d="M101,81 L114,81 L126,86 L145,95 L142,107 L132,118 L122,129 L114,142 L108,144 L106,130 L108,116 L101,103 L99,91 Z" />
+            <!-- Europe -->
+            <path d="M170,51 L177,46 L179,38 L187,32 L195,21 L209,19 L216,26 L212,35 L220,38 L222,45 L212,49 L204,53 L197,52 L192,47 L186,51 L179,52 Z" />
+            <!-- UK & Ireland -->
+            <path d="M171,35 L178,34 L179,40 L173,40 Z" />
+            <!-- Iceland -->
+            <path d="M157,24 L166,24 L165,27 L157,27 Z" />
+            <!-- Africa -->
+            <path d="M164,61 L175,54 L191,55 L205,59 L214,61 L222,74 L231,79 L226,89 L219,98 L215,112 L205,124 L198,124 L192,113 L190,99 L182,88 L170,84 L162,76 Z" />
+            <!-- Madagascar -->
+            <path d="M224,104 L229,103 L228,115 L224,114 Z" />
+            <!-- Asia -->
+            <path d="M214,49 L221,39 L218,28 L234,20 L262,18 L294,19 L328,22 L347,26 L342,35 L322,38 L314,47 L305,46 L301,55 L298,64 L286,70 L283,80 L277,76 L271,69 L258,79 L251,71 L243,65 L234,68 L225,73 L217,64 L214,55 Z" />
+            <!-- Sri Lanka -->
+            <path d="M259,82 L262,82 L261,85 L259,85 Z" />
+            <!-- Japan -->
+            <path d="M316,47 L323,44 L322,52 L315,57 L311,55 Z" />
+            <!-- Philippines -->
+            <path d="M301,72 L306,74 L305,82 L301,80 Z" />
+            <!-- Indonesia -->
+            <path d="M276,88 L286,94 L298,96 L310,95 L311,98 L295,99 L284,96 L275,91 Z" />
+            <!-- Papua New Guinea -->
+            <path d="M316,94 L329,97 L327,100 L315,97 Z" />
+            <!-- Australia -->
+            <path d="M294,111 L309,103 L324,104 L334,116 L331,128 L318,130 L306,125 L293,124 Z" />
+            <!-- New Zealand -->
+            <path d="M348,125 L354,124 L352,135 L346,136 Z" />
+          </g>
+
+          <!-- Dynamic Guesses Layer -->
+          <g id="radar-dots"></g>
+        </svg>
+      </div>
+
+      <!-- 6-Row Guess Grid -->
+      <div id="guess-grid" class="guess-grid" aria-live="polite"></div>
+
+      <!-- Bottom Thumb Zone -->
+      <div class="thumb-zone">
+        <div class="input-wrap">
+          <div id="ac-dropdown" class="ac-dropdown" role="listbox" aria-label="Country suggestions"></div>
+          <input
+            id="country-input"
+            class="country-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="words"
+            spellcheck="false"
+            placeholder="Country..."
+            aria-label="Country name"
+          />
+        </div>
+        <button id="btn-guess" class="btn-3d btn-primary btn-guess">GUESS</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 3. RESULT MODAL ==================== -->
+  <div id="modal-result" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="res-country">
+    <div class="card-3d modal-card">
+      <div class="modal-header">
+        <span id="res-mode-title" class="modal-title">RESULT</span>
+        <button id="btn-close-result" class="btn-3d btn-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="result-hero">
+        <span id="res-status" class="result-status win">SOLVED • 3/6</span>
+        <div id="res-flag" class="result-flag">🇵🇰</div>
+        <h2 id="res-country" class="result-country">Pakistan</h2>
+      </div>
+
+      <div class="result-meta">
+        <div class="meta-box">
+          <div class="meta-lbl">CAPITAL</div>
+          <div id="res-capital" class="meta-val">Islamabad</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-lbl">REGION</div>
+          <div id="res-region" class="meta-val">Asia</div>
+        </div>
+      </div>
+
+      <div id="res-emoji-grid" class="result-grid-preview">🟦🟨🟧🟩</div>
+
+      <div class="result-actions">
+        <button id="btn-share" class="btn-3d btn-primary">SHARE</button>
+        <button id="btn-next" class="btn-3d btn-endless">NEXT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. SETTINGS MODAL ==================== -->
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+    <div class="card-3d modal-card">
+      <div class="modal-header">
+        <span id="settings-heading" class="modal-title">SETTINGS</span>
+        <button id="btn-close-settings" class="btn-3d btn-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="setting-list">
+        <div class="setting-row">
+          <span class="setting-label">DARK MODE</span>
+          <button id="toggle-theme" class="toggle-btn" role="switch" aria-pressed="true" aria-label="Dark Mode">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">SOUND</span>
+          <button id="toggle-sound" class="toggle-btn" role="switch" aria-pressed="true" aria-label="Sound">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">HAPTICS</span>
+          <button id="toggle-haptics" class="toggle-btn" role="switch" aria-pressed="true" aria-label="Haptics">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">UNITS</span>
+          <div class="unit-switch" role="group" aria-label="Distance Units">
+            <button id="unit-km" class="unit-opt active" type="button">KM</button>
+            <button id="unit-mi" class="unit-opt" type="button">MI</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="settings-note">Distances measured between country centers.</p>
+      <div class="signature-footer">© 2026 Usman™</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // COUNTRY DATABASE (90 Countries)
+    // Paste your full 206-country JSON array below using the same schema:
+    // { name, flag, lat, lon, capital, region }
+    // =========================================================================
+    const COUNTRIES = [
+      // Asia (24)
+      { name: "Pakistan", flag: "🇵🇰", lat: 30.3753, lon: 69.3451, capital: "Islamabad", region: "Asia" },
+      { name: "India", flag: "🇮🇳", lat: 20.5937, lon: 78.9629, capital: "New Delhi", region: "Asia" },
+      { name: "China", flag: "🇨🇳", lat: 35.8617, lon: 104.1954, capital: "Beijing", region: "Asia" },
+      { name: "Japan", flag: "🇯🇵", lat: 36.2048, lon: 138.2529, capital: "Tokyo", region: "Asia" },
+      { name: "South Korea", flag: "🇰🇷", lat: 35.9078, lon: 127.7669, capital: "Seoul", region: "Asia" },
+      { name: "Indonesia", flag: "🇮🇩", lat: -0.7893, lon: 113.9213, capital: "Jakarta", region: "Asia" },
+      { name: "Saudi Arabia", flag: "🇸🇦", lat: 23.8859, lon: 45.0792, capital: "Riyadh", region: "Asia" },
+      { name: "Turkey", flag: "🇹🇷", lat: 38.9637, lon: 35.2433, capital: "Ankara", region: "Asia" },
+      { name: "Iran", flag: "🇮🇷", lat: 32.4279, lon: 53.6880, capital: "Tehran", region: "Asia" },
+      { name: "Thailand", flag: "🇹🇭", lat: 15.8700, lon: 100.9925, capital: "Bangkok", region: "Asia" },
+      { name: "Vietnam", flag: "🇻🇳", lat: 14.0583, lon: 108.2772, capital: "Hanoi", region: "Asia" },
+      { name: "Philippines", flag: "🇵🇭", lat: 12.8797, lon: 121.7740, capital: "Manila", region: "Asia" },
+      { name: "Malaysia", flag: "🇲🇾", lat: 4.2105, lon: 101.9758, capital: "Kuala Lumpur", region: "Asia" },
+      { name: "Bangladesh", flag: "🇧🇩", lat: 23.6850, lon: 90.3563, capital: "Dhaka", region: "Asia" },
+      { name: "Afghanistan", flag: "🇦🇫", lat: 33.9391, lon: 67.7100, capital: "Kabul", region: "Asia" },
+      { name: "Iraq", flag: "🇮🇶", lat: 33.2232, lon: 43.6793, capital: "Baghdad", region: "Asia" },
+      { name: "Israel", flag: "🇮🇱", lat: 31.0461, lon: 34.8516, capital: "Jerusalem", region: "Asia" },
+      { name: "United Arab Emirates", flag: "🇦🇪", lat: 23.4241, lon: 53.8478, capital: "Abu Dhabi", region: "Asia" },
+      { name: "Kazakhstan", flag: "🇰🇿", lat: 48.0196, lon: 66.9237, capital: "Astana", region: "Asia" },
+      { name: "Uzbekistan", flag: "🇺🇿", lat: 41.3775, lon: 64.5853, capital: "Tashkent", region: "Asia" },
+      { name: "Nepal", flag: "🇳🇵", lat: 28.3949, lon: 84.1240, capital: "Kathmandu", region: "Asia" },
+      { name: "Sri Lanka", flag: "🇱🇰", lat: 7.8731, lon: 80.7718, capital: "Sri Jayawardenepura Kotte", region: "Asia" },
+      { name: "Myanmar", flag: "🇲🇲", lat: 21.9162, lon: 95.9560, capital: "Naypyidaw", region: "Asia" },
+      { name: "Singapore", flag: "🇸🇬", lat: 1.3521, lon: 103.8198, capital: "Singapore", region: "Asia" },
+
+      // Europe (24)
+      { name: "United Kingdom", flag: "🇬🇧", lat: 55.3781, lon: -3.4360, capital: "London", region: "Europe" },
+      { name: "France", flag: "🇫🇷", lat: 46.2276, lon: 2.2137, capital: "Paris", region: "Europe" },
+      { name: "Germany", flag: "🇩🇪", lat: 51.1657, lon: 10.4515, capital: "Berlin", region: "Europe" },
+      { name: "Italy", flag: "🇮🇹", lat: 41.8719, lon: 12.5674, capital: "Rome", region: "Europe" },
+      { name: "Spain", flag: "🇪🇸", lat: 40.4637, lon: -3.7492, capital: "Madrid", region: "Europe" },
+      { name: "Portugal", flag: "🇵🇹", lat: 39.3999, lon: -8.2245, capital: "Lisbon", region: "Europe" },
+      { name: "Netherlands", flag: "🇳🇱", lat: 52.1326, lon: 5.2913, capital: "Amsterdam", region: "Europe" },
+      { name: "Belgium", flag: "🇧🇪", lat: 50.5039, lon: 4.4699, capital: "Brussels", region: "Europe" },
+      { name: "Switzerland", flag: "🇨🇭", lat: 46.8182, lon: 8.2275, capital: "Bern", region: "Europe" },
+      { name: "Austria", flag: "🇦🇹", lat: 47.5162, lon: 14.5501, capital: "Vienna", region: "Europe" },
+      { name: "Poland", flag: "🇵🇱", lat: 51.9194, lon: 19.1451, capital: "Warsaw", region: "Europe" },
+      { name: "Ukraine", flag: "🇺🇦", lat: 48.3794, lon: 31.1656, capital: "Kyiv", region: "Europe" },
+      { name: "Russia", flag: "🇷🇺", lat: 61.5240, lon: 105.3188, capital: "Moscow", region: "Europe" },
+      { name: "Sweden", flag: "🇸🇪", lat: 60.1282, lon: 18.6435, capital: "Stockholm", region: "Europe" },
+      { name: "Norway", flag: "🇳🇴", lat: 60.4720, lon: 8.4689, capital: "Oslo", region: "Europe" },
+      { name: "Finland", flag: "🇫🇮", lat: 61.9241, lon: 25.7482, capital: "Helsinki", region: "Europe" },
+      { name: "Denmark", flag: "🇩🇰", lat: 56.2639, lon: 9.5018, capital: "Copenhagen", region: "Europe" },
+      { name: "Ireland", flag: "🇮🇪", lat: 53.1424, lon: -7.6921, capital: "Dublin", region: "Europe" },
+      { name: "Greece", flag: "🇬🇷", lat: 39.0742, lon: 21.8243, capital: "Athens", region: "Europe" },
+      { name: "Czechia", flag: "🇨🇿", lat: 49.8175, lon: 15.4730, capital: "Prague", region: "Europe" },
+      { name: "Hungary", flag: "🇭🇺", lat: 47.1625, lon: 19.5033, capital: "Budapest", region: "Europe" },
+      { name: "Romania", flag: "🇷🇴", lat: 45.9432, lon: 24.9668, capital: "Bucharest", region: "Europe" },
+      { name: "Croatia", flag: "🇭🇷", lat: 45.1000, lon: 15.2000, capital: "Zagreb", region: "Europe" },
+      { name: "Iceland", flag: "🇮🇸", lat: 64.9631, lon: -19.0208, capital: "Reykjavik", region: "Europe" },
+
+      // Africa (18)
+      { name: "Egypt", flag: "🇪🇬", lat: 26.8206, lon: 30.8025, capital: "Cairo", region: "Africa" },
+      { name: "South Africa", flag: "🇿🇦", lat: -30.5595, lon: 22.9375, capital: "Pretoria", region: "Africa" },
+      { name: "Nigeria", flag: "🇳🇬", lat: 9.0820, lon: 8.6753, capital: "Abuja", region: "Africa" },
+      { name: "Kenya", flag: "🇰🇪", lat: -0.0236, lon: 37.9062, capital: "Nairobi", region: "Africa" },
+      { name: "Morocco", flag: "🇲🇦", lat: 31.7917, lon: -7.0926, capital: "Rabat", region: "Africa" },
+      { name: "Algeria", flag: "🇩🇿", lat: 28.0339, lon: 1.6596, capital: "Algiers", region: "Africa" },
+      { name: "Ethiopia", flag: "🇪🇹", lat: 9.1450, lon: 40.4897, capital: "Addis Ababa", region: "Africa" },
+      { name: "Ghana", flag: "🇬🇭", lat: 7.9465, lon: -1.0232, capital: "Accra", region: "Africa" },
+      { name: "Tanzania", flag: "🇹🇿", lat: -6.3690, lon: 34.8888, capital: "Dodoma", region: "Africa" },
+      { name: "Tunisia", flag: "🇹🇳", lat: 33.8869, lon: 9.5375, capital: "Tunis", region: "Africa" },
+      { name: "Libya", flag: "🇱🇾", lat: 26.3351, lon: 17.2283, capital: "Tripoli", region: "Africa" },
+      { name: "Sudan", flag: "🇸🇩", lat: 12.8628, lon: 30.2176, capital: "Khartoum", region: "Africa" },
+      { name: "Senegal", flag: "🇸🇳", lat: 14.4974, lon: -14.4524, capital: "Dakar", region: "Africa" },
+      { name: "Cameroon", flag: "🇨🇲", lat: 7.3697, lon: 12.3547, capital: "Yaounde", region: "Africa" },
+      { name: "Uganda", flag: "🇺🇬", lat: 1.3733, lon: 32.2903, capital: "Kampala", region: "Africa" },
+      { name: "Zimbabwe", flag: "🇿🇼", lat: -19.0154, lon: 29.1549, capital: "Harare", region: "Africa" },
+      { name: "Madagascar", flag: "🇲🇬", lat: -18.7669, lon: 46.8691, capital: "Antananarivo", region: "Africa" },
+      { name: "Namibia", flag: "🇳🇦", lat: -22.9576, lon: 18.4904, capital: "Windhoek", region: "Africa" },
+
+      // North America (10)
+      { name: "United States", flag: "🇺🇸", lat: 37.0902, lon: -95.7129, capital: "Washington, D.C.", region: "North America" },
+      { name: "Canada", flag: "🇨🇦", lat: 56.1304, lon: -106.3468, capital: "Ottawa", region: "North America" },
+      { name: "Mexico", flag: "🇲🇽", lat: 23.6345, lon: -102.5528, capital: "Mexico City", region: "North America" },
+      { name: "Cuba", flag: "🇨🇺", lat: 21.5218, lon: -77.7812, capital: "Havana", region: "North America" },
+      { name: "Jamaica", flag: "🇯🇲", lat: 18.1096, lon: -77.2975, capital: "Kingston", region: "North America" },
+      { name: "Dominican Republic", flag: "🇩🇴", lat: 18.7357, lon: -70.1627, capital: "Santo Domingo", region: "North America" },
+      { name: "Guatemala", flag: "🇬🇹", lat: 15.7835, lon: -90.2308, capital: "Guatemala City", region: "North America" },
+      { name: "Costa Rica", flag: "🇨🇷", lat: 9.7489, lon: -83.7534, capital: "San Jose", region: "North America" },
+      { name: "Panama", flag: "🇵🇦", lat: 8.5380, lon: -80.7821, capital: "Panama City", region: "North America" },
+      { name: "Honduras", flag: "🇭🇳", lat: 15.2000, lon: -86.2419, capital: "Tegucigalpa", region: "North America" },
+
+      // South America (10)
+      { name: "Brazil", flag: "🇧🇷", lat: -14.2350, lon: -51.9253, capital: "Brasilia", region: "South America" },
+      { name: "Argentina", flag: "🇦🇷", lat: -38.4161, lon: -63.6167, capital: "Buenos Aires", region: "South America" },
+      { name: "Colombia", flag: "🇨🇴", lat: 4.5709, lon: -74.2973, capital: "Bogota", region: "South America" },
+      { name: "Peru", flag: "🇵🇪", lat: -9.1900, lon: -75.0152, capital: "Lima", region: "South America" },
+      { name: "Chile", flag: "🇨🇱", lat: -35.6751, lon: -71.5430, capital: "Santiago", region: "South America" },
+      { name: "Venezuela", flag: "🇻🇪", lat: 6.4238, lon: -66.5897, capital: "Caracas", region: "South America" },
+      { name: "Ecuador", flag: "🇪🇨", lat: -1.8312, lon: -78.1834, capital: "Quito", region: "South America" },
+      { name: "Bolivia", flag: "🇧🇴", lat: -16.2902, lon: -63.5887, capital: "Sucre", region: "South America" },
+      { name: "Paraguay", flag: "🇵🇾", lat: -23.4425, lon: -58.4438, capital: "Asuncion", region: "South America" },
+      { name: "Uruguay", flag: "🇺🇾", lat: -32.5228, lon: -55.7658, capital: "Montevideo", region: "South America" },
+
+      // Oceania (4)
+      { name: "Australia", flag: "🇦🇺", lat: -25.2744, lon: 133.7751, capital: "Canberra", region: "Oceania" },
+      { name: "New Zealand", flag: "🇳🇿", lat: -40.9006, lon: 174.8860, capital: "Wellington", region: "Oceania" },
+      { name: "Papua New Guinea", flag: "🇵🇬", lat: -6.3150, lon: 143.9555, capital: "Port Moresby", region: "Oceania" },
+      { name: "Fiji", flag: "🇫🇯", lat: -17.7134, lon: 178.0650, capital: "Suva", region: "Oceania" }
+    ];
+
+    (function () {
+      "use strict";
+
+      const MAX_TRIES = 6;
+      const STORAGE_KEY = "hcg_usman_v1";
+      const ARROWS = ["⬆️", "↗️", "➡️", "↘️", "⬇️", "↙️", "⬅️", "↖️"];
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      // ==================== STORAGE ====================
+      const defaultStore = {
+        settings: { theme: "dark", sound: true, haptics: true, unit: "km" },
+        stats: { streak: 0, wins: 0, totalWinTries: 0, lastDailyWin: "" },
+        daily: { date: "", guesses: [], status: "playing" } // status: playing | won | lost
+      };
+
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultStore));
+          const parsed = JSON.parse(raw);
+          return {
+            settings: Object.assign({}, defaultStore.settings, parsed.settings || {}),
+            stats: Object.assign({}, defaultStore.stats, parsed.stats || {}),
+            daily: Object.assign({}, defaultStore.daily, parsed.daily || {})
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultStore));
+        }
+      }
+
+      function saveStore() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {
+          // Ignore storage quota / sandbox restrictions
+        }
+      }
+
+      let store = loadStore();
+
+      // ==================== AUDIO & HAPTICS ====================
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!store.settings.sound) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+        } catch (e) {
+          return null;
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type, gainVal, delay) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const start = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(gainVal || 0.08, start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + duration + 0.02);
+      }
+
+      const SFX = {
+        tap() {
+          playTone(520, 0.045, "triangle", 0.05, 0);
+        },
+        cold() {
+          playTone(300, 0.12, "sine", 0.07, 0);
+          playTone(230, 0.16, "sine", 0.06, 0.07);
+        },
+        warm() {
+          playTone(420, 0.10, "triangle", 0.07, 0);
+          playTone(520, 0.14, "triangle", 0.07, 0.08);
+        },
+        hot() {
+          playTone(580, 0.09, "triangle", 0.08, 0);
+          playTone(740, 0.11, "triangle", 0.08, 0.07);
+          playTone(880, 0.14, "sine", 0.07, 0.14);
+        },
+        win() {
+          playTone(523.25, 0.11, "triangle", 0.09, 0);
+          playTone(659.25, 0.11, "triangle", 0.09, 0.09);
+          playTone(783.99, 0.12, "triangle", 0.09, 0.18);
+          playTone(1046.5, 0.28, "sine", 0.10, 0.27);
+        },
+        error() {
+          playTone(180, 0.11, "sawtooth", 0.04, 0);
+        }
+      };
+
+      function haptic(pattern) {
+        if (!store.settings.haptics) return;
+        try {
+          if (navigator.vibrate) navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+
+      // ==================== MATH & GEOGRAPHY ====================
+      function toRad(deg) {
+        return (deg * Math.PI) / 180;
+      }
+
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return Math.round(R * c);
+      }
+
+      function compassArrow(lat1, lon1, lat2, lon2) {
+        const p1 = toRad(lat1);
+        const p2 = toRad(lat2);
+        const dL = toRad(lon2 - lon1);
+        const y = Math.sin(dL) * Math.cos(p2);
+        const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dL);
+        const brng = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+        return ARROWS[Math.round(brng / 45) % 8];
+      }
+
+      function heatInfo(distKm, isExact) {
+        if (isExact || distKm === 0) {
+          return { color: "#10B981", pct: 100, emoji: "🟩", sfx: "win" };
+        }
+        const pct = Math.max(0, Math.min(99, Math.round((1 - distKm / 20015) * 100)));
+        if (distKm < 1000) {
+          return { color: "#EF4444", pct, emoji: "🟥", sfx: "hot" };
+        }
+        if (distKm < 2500) {
+          return { color: "#F97316", pct, emoji: "🟧", sfx: "hot" };
+        }
+        if (distKm < 4500) {
+          return { color: "#F59E0B", pct, emoji: "🟨", sfx: "warm" };
+        }
+        if (distKm <= 6000) {
+          return { color: "#2DD4BF", pct, emoji: "🟦", sfx: "cold" };
+        }
+        return { color: "#38BDF8", pct, emoji: "🟦", sfx: "cold" };
+      }
+
+      function formatDistance(km) {
+        if (km === 0) return store.settings.unit === "mi" ? "0 mi" : "0 km";
+        if (store.settings.unit === "mi") {
+          const mi = Math.round(km * 0.621371);
+          return mi.toLocaleString() + " mi";
+        }
+        return km.toLocaleString() + " km";
+      }
+
+      function getLocalDateKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function getDailyCountry(dateKey) {
+        let hash = 2166136261;
+        for (let i = 0; i < dateKey.length; i++) {
+          hash ^= dateKey.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        const idx = Math.abs(hash) % COUNTRIES.length;
+        return COUNTRIES[idx];
+      }
+
+      function pickEndlessCountry(excludeName) {
+        const pool = COUNTRIES.filter((c) => c.name !== excludeName);
+        return pool[Math.floor(Math.random() * pool.length)] || COUNTRIES[0];
+      }
+
+      // ==================== GAME STATE ====================
+      let state = {
+        mode: "daily", // daily | endless
+        target: null,
+        guesses: [], // [{ country, distKm, arrow, heat }]
+        status: "playing", // playing | won | lost
+        acMatches: [],
+        acIndex: -1,
+        selectedCountry: null
+      };
+
+      // ==================== DOM REFS ====================
+      const el = {
+        home: document.getElementById("screen-home"),
+        play: document.getElementById("screen-play"),
+        statStreak: document.getElementById("stat-streak"),
+        statWins: document.getElementById("stat-wins"),
+        statAvg: document.getElementById("stat-avg"),
+        dailyPill: document.getElementById("daily-status-pill"),
+        btnPlayDaily: document.getElementById("btn-play-daily"),
+        btnPlayEndless: document.getElementById("btn-play-endless"),
+        btnHomeSettings: document.getElementById("btn-home-settings"),
+        btnPlaySettings: document.getElementById("btn-play-settings"),
+        btnBack: document.getElementById("btn-back"),
+        playModeLabel: document.getElementById("play-mode-label"),
+        tryBadge: document.getElementById("try-badge"),
+        radarDots: document.getElementById("radar-dots"),
+        guessGrid: document.getElementById("guess-grid"),
+        input: document.getElementById("country-input"),
+        dropdown: document.getElementById("ac-dropdown"),
+        btnGuess: document.getElementById("btn-guess"),
+        modalResult: document.getElementById("modal-result"),
+        btnCloseResult: document.getElementById("btn-close-result"),
+        resModeTitle: document.getElementById("res-mode-title"),
+        resStatus: document.getElementById("res-status"),
+        resFlag: document.getElementById("res-flag"),
+        resCountry: document.getElementById("res-country"),
+        resCapital: document.getElementById("res-capital"),
+        resRegion: document.getElementById("res-region"),
+        resEmojiGrid: document.getElementById("res-emoji-grid"),
+        btnShare: document.getElementById("btn-share"),
+        btnNext: document.getElementById("btn-next"),
+        modalSettings: document.getElementById("modal-settings"),
+        btnCloseSettings: document.getElementById("btn-close-settings"),
+        toggleTheme: document.getElementById("toggle-theme"),
+        toggleSound: document.getElementById("toggle-sound"),
+        toggleHaptics: document.getElementById("toggle-haptics"),
+        unitKm: document.getElementById("unit-km"),
+        unitMi: document.getElementById("unit-mi"),
+        toast: document.getElementById("toast")
+      };
+
+      // ==================== UI HELPERS ====================
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove("show");
+        }, 1800);
+      }
+
+      function applySettings() {
+        const isDark = store.settings.theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0F172A" : "#F1F5F9");
+
+        el.toggleTheme.setAttribute("aria-pressed", String(isDark));
+        el.toggleSound.setAttribute("aria-pressed", String(store.settings.sound));
+        el.toggleHaptics.setAttribute("aria-pressed", String(store.settings.haptics));
+        el.unitKm.classList.toggle("active", store.settings.unit === "km");
+        el.unitMi.classList.toggle("active", store.settings.unit === "mi");
+      }
+
+      function renderHome() {
+        const today = getLocalDateKey();
+        if (store.daily.date !== today) {
+          store.daily = { date: today, guesses: [], status: "playing" };
+          saveStore();
+        }
+        el.statStreak.textContent = String(store.stats.streak);
+        el.statWins.textContent = String(store.stats.wins);
+        el.statAvg.textContent =
+          store.stats.wins > 0
+            ? (store.stats.totalWinTries / store.stats.wins).toFixed(1)
+            : "–";
+
+        if (store.daily.status === "won") {
+          el.dailyPill.textContent = `DONE ${store.daily.guesses.length}/6`;
+        } else if (store.daily.status === "lost") {
+          el.dailyPill.textContent = "DONE X/6";
+        } else if (store.daily.guesses.length > 0) {
+          el.dailyPill.textContent = `TRY ${store.daily.guesses.length + 1}/6`;
+        } else {
+          el.dailyPill.textContent = "PLAY";
+        }
+      }
+
+      function showScreen(name) {
+        el.home.classList.toggle("active", name === "home");
+        el.play.classList.toggle("active", name === "play");
+        if (name === "home") {
+          closeDropdown();
+          renderHome();
+        }
+      }
+
+      // ==================== BOARD & RADAR RENDERING ====================
+      function renderPlay() {
+        el.playModeLabel.textContent = state.mode === "daily" ? "DAILY" : "ENDLESS";
+
+        const tryNum =
+          state.status === "playing"
+            ? Math.min(state.guesses.length + 1, MAX_TRIES)
+            : state.guesses.length;
+        el.tryBadge.textContent =
+          state.status === "won"
+            ? `SOLVED ${tryNum}/${MAX_TRIES}`
+            : `TRY ${tryNum}/${MAX_TRIES}`;
+
+        el.tryBadge.classList.remove("win", "danger");
+        if (state.status === "won") el.tryBadge.classList.add("win");
+        else if (state.status === "lost" || tryNum === MAX_TRIES) el.tryBadge.classList.add("danger");
+
+        // Render 6 fixed rows
+        el.guessGrid.innerHTML = "";
+        for (let i = 0; i < MAX_TRIES; i++) {
+          const g = state.guesses[i];
+          const row = document.createElement("div");
+          if (!g) {
+            row.className = "guess-slot";
+            const num = document.createElement("span");
+            num.className = "slot-num";
+            num.textContent = String(i + 1);
+            row.appendChild(num);
+          } else {
+            const isExact = g.distKm === 0;
+            row.className = "guess-slot filled" + (isExact ? " exact" : "");
+
+            const left = document.createElement("div");
+            left.className = "guess-left";
+            const flagSpan = document.createElement("span");
+            flagSpan.className = "guess-flag";
+            flagSpan.textContent = g.country.flag;
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "guess-name";
+            nameSpan.textContent = g.country.name;
+            left.appendChild(flagSpan);
+            left.appendChild(nameSpan);
+
+            const right = document.createElement("div");
+            right.className = "guess-right";
+            const distSpan = document.createElement("span");
+            distSpan.className = "guess-dist";
+            distSpan.textContent = formatDistance(g.distKm);
+            const dirSpan = document.createElement("span");
+            dirSpan.className = "guess-dir";
+            dirSpan.textContent = g.arrow;
+            const pctSpan = document.createElement("span");
+            pctSpan.className = "guess-pct";
+            pctSpan.style.color = g.heat.color;
+            pctSpan.textContent = `${g.heat.pct}%`;
+            right.appendChild(distSpan);
+            right.appendChild(dirSpan);
+            right.appendChild(pctSpan);
+
+            const track = document.createElement("div");
+            track.className = "heat-bar-track";
+            const fill = document.createElement("div");
+            fill.className = "heat-bar-fill";
+            fill.style.width = `${Math.max(4, g.heat.pct)}%`;
+            fill.style.background = g.heat.color;
+            track.appendChild(fill);
+
+            row.appendChild(left);
+            row.appendChild(right);
+            row.appendChild(track);
+          }
+          el.guessGrid.appendChild(row);
+        }
+
+        // Render radar dots
+        renderRadar();
+
+        // Input state
+        const finished = state.status !== "playing";
+        el.input.disabled = finished;
+        el.btnGuess.disabled = finished;
+        if (finished) {
+          el.input.value = "";
+          el.input.placeholder = state.status === "won" ? "SOLVED" : state.target.name;
+          closeDropdown();
+        } else {
+          el.input.placeholder = "Country...";
+        }
+      }
+
+      function plotPoint(lon, lat, color, isLatest, isTargetReveal) {
+        const x = lon + 180;
+        const y = 90 - lat;
+        const g = document.createElementNS(SVG_NS, "g");
+
+        if (isLatest || isTargetReveal) {
+          const ring = document.createElementNS(SVG_NS, "circle");
+          ring.setAttribute("cx", x.toFixed(2));
+          ring.setAttribute("cy", y.toFixed(2));
+          ring.setAttribute("r", isTargetReveal ? "5.5" : "5");
+          ring.setAttribute("fill", "none");
+          ring.setAttribute("stroke", color);
+          ring.setAttribute("stroke-width", "1.4");
+          ring.setAttribute("class", "radar-pulse");
+          g.appendChild(ring);
+        }
+
+        const glow = document.createElementNS(SVG_NS, "circle");
+        glow.setAttribute("cx", x.toFixed(2));
+        glow.setAttribute("cy", y.toFixed(2));
+        glow.setAttribute("r", "6.2");
+        glow.setAttribute("fill", color);
+        glow.setAttribute("opacity", "0.26");
+        g.appendChild(glow);
+
+        const dot = document.createElementNS(SVG_NS, "circle");
+        dot.setAttribute("cx", x.toFixed(2));
+        dot.setAttribute("cy", y.toFixed(2));
+        dot.setAttribute("r", isTargetReveal ? "3.8" : "3.2");
+        dot.setAttribute("fill", color);
+        dot.setAttribute("stroke", "#0F172A");
+        dot.setAttribute("stroke-width", "1");
+        g.appendChild(dot);
+
+        el.radarDots.appendChild(g);
+      }
+
+      function renderRadar() {
+        el.radarDots.innerHTML = "";
+        state.guesses.forEach((g, idx) => {
+          const isLatest = idx === state.guesses.length - 1 && state.status === "playing";
+          plotPoint(g.country.lon, g.country.lat, g.heat.color, isLatest, g.distKm === 0);
+        });
+        if (state.status === "lost" && state.target) {
+          plotPoint(state.target.lon, state.target.lat, "#10B981", false, true);
+        }
+      }
+
+      // ==================== GAME FLOW ====================
+      function evaluateGuess(country) {
+        const isExact = country.name === state.target.name;
+        const distKm = isExact
+          ? 0
+          : haversineKm(country.lat, country.lon, state.target.lat, state.target.lon);
+        const arrow = isExact
+          ? "🎯"
+          : compassArrow(country.lat, country.lon, state.target.lat, state.target.lon);
+        const heat = heatInfo(distKm, isExact);
+        return { country, distKm, arrow, heat };
+      }
+
+      function startDaily() {
+        SFX.tap();
+        haptic(12);
+        const today = getLocalDateKey();
+        if (store.daily.date !== today) {
+          store.daily = { date: today, guesses: [], status: "playing" };
+          saveStore();
+        }
+        state.mode = "daily";
+        state.target = getDailyCountry(today);
+        state.guesses = [];
+        state.status = store.daily.status;
+        state.selectedCountry = null;
+
+        // Rehydrate saved daily guesses
+        for (const name of store.daily.guesses) {
+          const c = COUNTRIES.find((item) => item.name === name);
+          if (c) state.guesses.push(evaluateGuess(c));
+        }
+
+        el.input.value = "";
+        showScreen("play");
+        renderPlay();
+
+        if (state.status !== "playing") {
+          setTimeout(openResultModal, 180);
+        }
+      }
+
+      function startEndless() {
+        SFX.tap();
+        haptic(12);
+        const prevName = state.target ? state.target.name : "";
+        state.mode = "endless";
+        state.target = pickEndlessCountry(prevName);
+        state.guesses = [];
+        state.status = "playing";
+        state.selectedCountry = null;
+
+        el.input.value = "";
+        showScreen("play");
+        renderPlay();
+      }
+
+      function submitGuess() {
+        if (state.status !== "playing") return;
+
+        let chosen = state.selectedCountry;
+        const raw = el.input.value.trim().toLowerCase();
+
+        if (!chosen || chosen.name.toLowerCase() !== raw) {
+          chosen = COUNTRIES.find((c) => c.name.toLowerCase() === raw) || null;
+          if (!chosen && state.acMatches.length === 1) {
+            chosen = state.acMatches[0];
+          }
+        }
+
+        if (!chosen) {
+          SFX.error();
+          haptic([20, 30, 20]);
+          el.input.classList.remove("shake");
+          void el.input.offsetWidth;
+          el.input.classList.add("shake");
+          showToast("PICK A COUNTRY");
+          return;
+        }
+
+        if (state.guesses.some((g) => g.country.name === chosen.name)) {
+          SFX.error();
+          haptic([20, 30, 20]);
+          el.input.classList.remove("shake");
+          void el.input.offsetWidth;
+          el.input.classList.add("shake");
+          showToast("ALREADY GUESSED");
+          return;
+        }
+
+        const result = evaluateGuess(chosen);
+        state.guesses.push(result);
+        state.selectedCountry = null;
+        el.input.value = "";
+        closeDropdown();
+
+        if (result.distKm === 0) {
+          state.status = "won";
+          SFX.win();
+          haptic([25, 40, 45]);
+          recordOutcome(true);
+        } else if (state.guesses.length >= MAX_TRIES) {
+          state.status = "lost";
+          SFX.cold();
+          haptic([40, 50, 40]);
+          recordOutcome(false);
+        } else {
+          SFX[result.heat.sfx]();
+          haptic(result.heat.sfx === "hot" ? [15, 25, 15] : 14);
+        }
+
+        if (state.mode === "daily") {
+          store.daily.date = getLocalDateKey();
+          store.daily.guesses = state.guesses.map((g) => g.country.name);
+          store.daily.status = state.status;
+          saveStore();
+        }
+
+        renderPlay();
+
+        if (state.status !== "playing") {
+          setTimeout(openResultModal, 420);
+        }
+      }
+
+      function recordOutcome(won) {
+        if (won) {
+          store.stats.wins += 1;
+          store.stats.streak += 1;
+          store.stats.totalWinTries += state.guesses.length;
+          if (state.mode === "daily") {
+            store.stats.lastDailyWin = getLocalDateKey();
+          }
+        } else {
+          store.stats.streak = 0;
+        }
+        saveStore();
+      }
+
+      // ==================== AUTOCOMPLETE ====================
+      function getGuessedNamesSet() {
+        return new Set(state.guesses.map((g) => g.country.name));
+      }
+
+      function updateAutocomplete() {
+        if (state.status !== "playing") {
+          closeDropdown();
+          return;
+        }
+        const q = el.input.value.trim().toLowerCase();
+        if (!q) {
+          closeDropdown();
+          return;
+        }
+        const used = getGuessedNamesSet();
+        const starts = [];
+        const contains = [];
+
+        for (const c of COUNTRIES) {
+          if (used.has(c.name)) continue;
+          const low = c.name.toLowerCase();
+          if (low.startsWith(q)) starts.push(c);
+          else if (low.includes(q)) contains.push(c);
+        }
+
+        state.acMatches = starts.concat(contains).slice(0, 6);
+        state.acIndex = state.acMatches.length > 0 ? 0 : -1;
+
+        if (state.acMatches.length === 0) {
+          closeDropdown();
+          return;
+        }
+
+        renderDropdown();
+      }
+
+      function renderDropdown() {
+        el.dropdown.innerHTML = "";
+        state.acMatches.forEach((c, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ac-item" + (idx === state.acIndex ? " highlighted" : "");
+          btn.setAttribute("role", "option");
+
+          const left = document.createElement("span");
+          left.className = "ac-item-left";
+          left.textContent = `${c.flag}  ${c.name}`;
+
+          const reg = document.createElement("span");
+          reg.className = "ac-item-region";
+          reg.textContent = c.region;
+
+          btn.appendChild(left);
+          btn.appendChild(reg);
+
+          btn.addEventListener("pointerdown", (ev) => {
+            ev.preventDefault();
+            selectAutocomplete(c);
+          });
+          el.dropdown.appendChild(btn);
+        });
+        el.dropdown.classList.add("open");
+      }
+
+      function selectAutocomplete(country) {
+        SFX.tap();
+        haptic(8);
+        state.selectedCountry = country;
+        el.input.value = country.name;
+        closeDropdown();
+        el.btnGuess.focus();
+      }
+
+      function closeDropdown() {
+        el.dropdown.classList.remove("open");
+        el.dropdown.innerHTML = "";
+        state.acMatches = [];
+        state.acIndex = -1;
+      }
+
+      // ==================== MODALS & SHARE ====================
+      function buildShareText() {
+        const score = state.status === "won" ? `${state.guesses.length}/${MAX_TRIES}` : `X/${MAX_TRIES}`;
+        const emojis = state.guesses.map((g) => g.heat.emoji).join("");
+        return `Hot & Cold Globe™ by Usman | ${score} ${emojis}`;
+      }
+
+      function openResultModal() {
+        if (!state.target) return;
+        const won = state.status === "won";
+        el.resModeTitle.textContent = state.mode === "daily" ? "DAILY RESULT" : "ENDLESS RESULT";
+        el.resStatus.textContent = won
+          ? `SOLVED • ${state.guesses.length}/${MAX_TRIES}`
+          : `OUT OF TRIES`;
+        el.resStatus.className = "result-status " + (won ? "win" : "loss");
+
+        el.resFlag.textContent = state.target.flag;
+        el.resCountry.textContent = state.target.name;
+        el.resCapital.textContent = state.target.capital;
+        el.resRegion.textContent = state.target.region;
+        el.resEmojiGrid.textContent = state.guesses.map((g) => g.heat.emoji).join("");
+        el.btnNext.textContent = state.mode === "daily" ? "ENDLESS" : "NEXT";
+
+        el.modalResult.classList.add("open");
+      }
+
+      function closeResultModal() {
+        el.modalResult.classList.remove("open");
+      }
+
+      function copyShare() {
+        SFX.tap();
+        haptic(12);
+        const text = buildShareText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast("COPIED!"),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("COPIED!");
+        } catch (e) {
+          showToast("COPY FAILED");
+        }
+      }
+
+      function openSettings() {
+        SFX.tap();
+        haptic(10);
+        el.modalSettings.classList.add("open");
+      }
+
+      function closeSettings() {
+        SFX.tap();
+        el.modalSettings.classList.remove("open");
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      el.btnPlayDaily.addEventListener("click", startDaily);
+      el.btnPlayEndless.addEventListener("click", startEndless);
+      el.btnHomeSettings.addEventListener("click", openSettings);
+      el.btnPlaySettings.addEventListener("click", openSettings);
+
+      el.btnBack.addEventListener("click", () => {
+        SFX.tap();
+        haptic(10);
+        showScreen("home");
+      });
+
+      el.btnGuess.addEventListener("click", submitGuess);
+
+      el.input.addEventListener("input", () => {
+        state.selectedCountry = null;
+        updateAutocomplete();
+      });
+
+      el.input.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" && state.acMatches.length > 0) {
+          e.preventDefault();
+          state.acIndex = (state.acIndex + 1) % state.acMatches.length;
+          renderDropdown();
+        } else if (e.key === "ArrowUp" && state.acMatches.length > 0) {
+          e.preventDefault();
+          state.acIndex = (state.acIndex - 1 + state.acMatches.length) % state.acMatches.length;
+          renderDropdown();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (state.acMatches.length > 0 && state.acIndex >= 0) {
+            selectAutocomplete(state.acMatches[state.acIndex]);
+          }
+          submitGuess();
+        } else if (e.key === "Escape") {
+          closeDropdown();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!el.input.contains(e.target) && !el.dropdown.contains(e.target)) {
+          closeDropdown();
+        }
+      });
+
+      // Result Modal Events
+      el.btnCloseResult.addEventListener("click", () => {
+        SFX.tap();
+        closeResultModal();
+      });
+      el.modalResult.addEventListener("click", (e) => {
+        if (e.target === el.modalResult) closeResultModal();
+      });
+      el.btnShare.addEventListener("click", copyShare);
+      el.btnNext.addEventListener("click", () => {
+        closeResultModal();
+        startEndless();
+      });
+
+      // Settings Modal Events
+      el.btnCloseSettings.addEventListener("click", closeSettings);
+      el.modalSettings.addEventListener("click", (e) => {
+        if (e.target === el.modalSettings) closeSettings();
+      });
+
+      el.toggleTheme.addEventListener("click", () => {
+        store.settings.theme = store.settings.theme === "dark" ? "light" : "dark";
+        saveStore();
+        applySettings();
+        SFX.tap();
+        haptic(10);
+      });
+
+      el.toggleSound.addEventListener("click", () => {
+        store.settings.sound = !store.settings.sound;
+        saveStore();
+        applySettings();
+        if (store.settings.sound) SFX.tap();
+        haptic(10);
+      });
+
+      el.toggleHaptics.addEventListener("click", () => {
+        store.settings.haptics = !store.settings.haptics;
+        saveStore();
+        applySettings();
+        SFX.tap();
+        haptic(14);
+      });
+
+      el.unitKm.addEventListener("click", () => {
+        if (store.settings.unit === "km") return;
+        store.settings.unit = "km";
+        saveStore();
+        applySettings();
+        if (el.play.classList.contains("active")) renderPlay();
+        SFX.tap();
+        haptic(10);
+      });
+
+      el.unitMi.addEventListener("click", () => {
+        if (store.settings.unit === "mi") return;
+        store.settings.unit = "mi";
+        saveStore();
+        applySettings();
+        if (el.play.classList.contains("active")) renderPlay();
+        SFX.tap();
+        haptic(10);
+      });
+
+      // ==================== INIT ====================
+      applySettings();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
